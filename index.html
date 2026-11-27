@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<title>Jishnu Das</title>
+<meta name="description" content="Notes on computer architecture and systems: what I learned from projects and discussions.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top wrap">
+  <a class="brand" href="index.html"><span>~/</span>jishnu</a>
+  <nav>
+    <a href="index.html#posts">posts</a>
+    <a href="about.html">about</a>
+    <button id="theme" type="button" aria-label="Toggle light or dark theme">theme</button>
+  </nav>
+</header>
+<main class="wrap">
+  <h1>Notes on how computers actually work.</h1>
+  <p class="lede">I write about computer architecture and systems: things I figured out on projects, and ideas that came out of good discussions.</p>
+
+  <div class="pipe" role="img" aria-label="Five-stage pipeline diagram: four instructions overlap in flight, with one load-use stall">
+    <table>
+      <tr><th></th><th>t0</th><th>t1</th><th>t2</th><th>t3</th><th>t4</th><th>t5</th><th>t6</th></tr>
+      <tr><td class="rowlabel">lw  x1,0(x2)</td><td class="i0">IF</td><td class="i0">ID</td><td class="i0">EX</td><td class="i0">MEM</td><td class="i0">WB</td><td></td><td></td></tr>
+      <tr><td class="rowlabel">add x3,x1,x4</td><td></td><td class="i1">IF</td><td class="i1">ID</td><td class="stall">stall</td><td class="i1">EX</td><td class="i1">MEM</td><td class="i1">WB</td></tr>
+      <tr><td class="rowlabel">sub x5,x3,x6</td><td></td><td></td><td class="i2">IF</td><td class="stall">stall</td><td class="i2">ID</td><td class="i2">EX</td><td class="i2">MEM</td></tr>
+    </table>
+  </div>
+  <p class="caption">A load-use hazard on a classic 5-stage pipeline: the dependent <code>add</code> waits one cycle for the load.</p>
+
+  <h2 id="posts">Posts</h2>
+  <ul class="map">
+    <li>
+      <span class="addr">2026-11-27</span>
+      <div>
+        <a class="title" href="posts/hello-world.html">Hello, world</a>
+        <p>Why this site exists and what I plan to write here.</p>
+        <div class="tags"><span>meta</span></div>
+      </div>
+    </li>
+    <!-- NEW POSTS GO ABOVE THIS LINE, newest first. Copy the <li> block. -->
+  </ul>
+</main>
+<footer class="wrap"><span>© 2026 Jishnu Das</span><span><a href="https://github.com/jishdas">github.com/jishdas</a></span></footer>
+<script src="site.js"></script>
+</body></html>
